@@ -37,3 +37,23 @@ A 90-day plan with an immediate job search
    - Focus on technical and behavioral interviews.
    - Refine applications based on employer feedback.
    - Negotiate compensation and evaluate relocation feasibility.
+
+
+Weekday preparation 2 hours daily
+1. DSA and coding - 40 min - NeetCode patterns, problem solving, Python implementation
+
+2. AI theory and LLMOps - 40 min - RAG, agents, MCP, embeddings, evaluation, deployment and revision
+
+3. System design - 40 min - Architecture, trade-offs, scalability, reliability and design exercises
+
+**What to focus on within each area**
+Area	Priority
+DSA ->	Arrays, strings, hash maps, sliding window, binary search, trees, graphs, heaps, intervals
+AI ->	RAG, chunking, embeddings, retrieval, reranking, agents, MCP, evaluation, LLMOps
+System design -> APIs, databases, caching, queues, distributed systems, scalability, observability
+Project	-> Enterprise Document Intelligence Platform, end-to-end implementation
+
+**Three rules I want you to follow**
+1. Don't keep changing resources. Stick with NeetCode, your existing AI material and Hello Interview/ByteByteGo.
+2. Don't turn AI theory into passive video watching. Explain concepts, draw architectures and implement small examples.
+3. Don't let the project consume your entire preparation time. It is evidence of your engineering ability, not a substitute for DSA and system design.
