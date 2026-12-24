@@ -45,3 +45,9 @@ SELECT extname FROM pg_extension;
 
 8. Run the apps
 • Start FastAPI: uv run uvicorn dms.main:app --reload
+
+9. add alemic dependency and initialize
+```bash
+uv add alembic
+uv run alembic init migrations
+```
