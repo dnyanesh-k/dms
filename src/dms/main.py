@@ -3,13 +3,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from trust_ai.core.config import settings
-from trust_ai.core.database import (
+from dms.core.config import settings
+from dms.core.database import (
     create_database_engine,
     create_session_factory,
 )
 
-from trust_ai.api.routes.health import router as health_router
+from dms.api.routes.health import router as health_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -27,7 +27,7 @@ async def lifespan(app: FastAPI):
         async with engine.connect() as connection:
             await connection.execute(text("SELECT 1"))
 
-        print("TrustAI database connection established.")
+        print("DMS database connection established.")
 
         yield
 
@@ -37,10 +37,9 @@ async def lifespan(app: FastAPI):
 
         print("TrustAI database connections disposed.")
 
-
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Enterprise AI Quality and Governance Platform",
+    description="Enterprise Document Management System",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -54,7 +53,6 @@ async def health_check():
         "status": "healthy",
         "application": settings.APP_NAME,
     }
-
 
 @app.get("/health/database")
 async def database_health(app_request=None):

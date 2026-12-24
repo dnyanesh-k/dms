@@ -9,19 +9,14 @@ uv add fastapi uvicorn sqlalchemy "psycopg[binary]" pgvector alembic pydantic-se
 ```bash
 uv add --dev pytest httpx
 ```
-3. Run the apps
-• Start FastAPI: uv run uvicorn trust_ai.main:app --reload
-• Run migrations: uv run alembic upgrade head
-• Run tests: uv run pytest
-
-4. start the postgres container
+3. start the postgres container
 ```bash
 docker compose up -d
 docker ps
 # verify both containers are up - pgadmin and postgres
 # wait for some time
 ```
-5. connect to db via pgadmin
+4. connect to db via pgadmin
 ```bash
 # open the browser
 http://localhost:5050
@@ -30,7 +25,7 @@ http://localhost:5050
 user : admin@trustai.com
 pass : admin123
 ```
-6. Register your PostgreSQL server:
+5. Register your PostgreSQL server:
 ```bash
 Host	    postgres
 Port	    5432
@@ -47,3 +42,6 @@ CREATE EXTENSION IF NOT EXISTS vector;
 -- Verify:
 SELECT extname FROM pg_extension;
 ```
+
+8. Run the apps
+• Start FastAPI: uv run uvicorn trust_ai.main:app --reload
