@@ -15,6 +15,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     func,
+    text
 )
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
@@ -153,5 +154,11 @@ class DocumentVersion(Base):
         Index(
             "ix_document_versions_file_hash",
             "file_hash",
+        ),
+        Index(
+            "uq_document_versions_one_active",
+            "document_id",
+            unique=True,
+            postgresql_where=text("status = 'active'"),
         ),
     )

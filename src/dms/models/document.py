@@ -7,7 +7,6 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     Enum,
-    ForeignKey,
     Index,
     String,
     Text,
@@ -65,17 +64,6 @@ class Document(Base):
         nullable=False,
         default=DocumentStatus.DRAFT,
         server_default=DocumentStatus.DRAFT.value,
-    )
-
-    current_version_id: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True),
-        ForeignKey(
-            "document_versions.id",
-            name="fk_documents_current_version",
-            ondelete="SET NULL",
-            use_alter=True,
-        ),
-        nullable=True,
     )
 
     created_at: Mapped[datetime] = mapped_column(

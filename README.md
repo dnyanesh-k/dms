@@ -50,4 +50,7 @@ SELECT extname FROM pg_extension;
 ```bash
 uv add alembic
 uv run alembic init migrations
+uv run alembic revision --autogenerate -m "create initial DMS schema"
+uv run alembic upgrade head
+uv run alembic current
 ```
