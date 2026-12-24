@@ -22,5 +22,21 @@ services:
     depends_on:
       - postgres
 
+  localstack:
+    image: localstack/localstack:latest
+    container_name: dms-localstack
+    ports: 
+      - "4566:4566"
+    environment:
+      SERVICES: s3
+      AWS_DEFAULT_REGION: us-east-1
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN}
+      PERSISTENCE: "1"
+    volumes:
+      - localstack_data:/var/lib/localstack
+      - ./localstack/init/ready.d:/etc/localstack/init/ready.d
+
+
 volumes:
   dms_data:
+  localstack_data:

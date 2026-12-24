@@ -8,8 +8,7 @@ from dms.core.database import (
     create_database_engine,
     create_session_factory,
 )
-
-from dms.api.routes.health import router as health_router
+from dms.api.v1.documents import router as documents_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -34,7 +33,6 @@ async def lifespan(app: FastAPI):
     finally:
         # SHUTDOWN
         await engine.dispose()
-
         print("DMS database connections disposed.")
 
 app = FastAPI(
@@ -44,7 +42,10 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-app.include_router(health_router)
+app.include_router(
+    documents_router,
+    prefix=settings.API_V1_PREFIX,
+)
 
 @app.get("/health")
 async def health_check():
@@ -53,7 +54,3 @@ async def health_check():
         "status": "healthy",
         "application": settings.APP_NAME,
     }
-
-@app.get("/health/database")
-async def database_health(app_request=None):
-    return {"message": "Use the database dependency for DB health checks."}

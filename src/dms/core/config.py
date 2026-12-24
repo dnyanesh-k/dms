@@ -11,6 +11,9 @@ class Settings(BaseSettings):
 
     # Database
     DATABASE_URL: str
+    
+    # Testing
+    TEST_DATABASE_URL: str | None = None
 
     DB_POOL_SIZE: int = 10
     DB_MAX_OVERFLOW: int = 20
@@ -28,6 +31,15 @@ class Settings(BaseSettings):
     # LLM
     OPENAI_API_KEY: str = ""
     LLM_MODEL: str = "gpt-4o-mini"
+
+    # object storage
+    STORAGE_BACKEND: str = "s3"
+    S3_ENDPOINT_URL: str = "http://localhost:4566"
+    S3_REGION: str = "us-east-1"
+    S3_BUCKET_NAME: str = "dms-documents"
+
+    S3_ACCESS_KEY_ID: str = "test"
+    S3_SECRET_ACCESS_KEY: str = "test"
 
     model_config = SettingsConfigDict(
         env_file=".env",
