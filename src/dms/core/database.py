@@ -4,7 +4,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 
-from trust_ai.core.config import settings
+from dms.core.config import settings
 
 
 def create_database_engine():

@@ -2,15 +2,15 @@ The objective:
 
 > Build one enterprise-grade AI platform that demonstrates the complete lifecycle of building, evaluating, securing, deploying and monitoring production GenAI applications.
 
-## **1. Complete TrustAI architecture**
+## **1. Complete DMS architecture**
 
 [Designing a Production-Grade AI Agent Platform | by Kanchan | Mar, 2026 | Medium](https://images.openai.com/static-rsc-4/Za5_E7GcEE3vBg4EZaY9UTnEISULlKKjDMUh_MJMgChazLCbVRjvaVct3CjwtZaSxlYOddVfwax4JQLKWM_kEPm7PhwaEYZhTNHuyV5voi8ipqeNupGPOa8ajEkb_srocuTBwhDFMzLPzDVQFJg9lL2k0fo1yut9-v800L6Ajkk?purpose=inline)
 
 [medium.com](https://medium.com/%40kanchan2kewl/designing-a-production-grade-ai-agent-platform-057fb6f08893?utm_source=chatgpt.com)
 
-I would organize TrustAI into eight major engineering modules.
+I would organize DMS into eight major engineering modules.
 
-## **2. TrustAI feature coverage**
+## **2. DMS feature coverage**
 
 Here is the complete scope I recommend.
 
@@ -119,7 +119,7 @@ Core
 
 Based on the course sessions and topics you shared, here is the coverage mapping.
 
-| Course technology/concept | TrustAI implementation                   |
+| Course technology/concept | DMS implementation                   |
 | ------------------------- | ---------------------------------------- |
 | Docker / Compose          | Containerization                         |
 | Trivy                     | Image security scanning                  |
@@ -173,7 +173,7 @@ You can answer these questions using the same project and its actual implementat
 
 ## **5. What should we actually implement versus just understand?**
 
-I don't want TrustAI to become an unnecessarily large project that takes six months.
+I don't want DMS to become an unnecessarily large project that takes six months.
 
 My priority would be:
 
@@ -230,7 +230,7 @@ Your project should demonstrate these six competencies:
 
 This aligns with your target of moving into a product company or GCC as an AI Engineer.
 
-**My final decision: Make TrustAI your flagship project. Don't build another separate RAG project, another gateway project or another LLMOps demo. Integrate these capabilities into TrustAI.**
+**My final decision: Make DMS your flagship project. Don't build another separate RAG project, another gateway project or another LLMOps demo. Integrate these capabilities into DMS.**
 
 One qualification: having a feature in the architecture diagram is not interview readiness. We need working implementations, test results, design decisions and the ability to explain trade-offs.
 

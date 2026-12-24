@@ -22,21 +22,21 @@ docker ps
 http://localhost:5050
 
 # login with user and pass
-user : admin@trustai.com
+user : admin@dms.com
 pass : admin123
 ```
 5. Register your PostgreSQL server:
 ```bash
 Host	    postgres
 Port	    5432
-Database	trustai
-Username	trustai
-Password	trustai123
+Database	dms
+Username	dms
+Password	dms123
 ```
 
 7. Enable pgvector
 ```sql
--- Connect to the trustai database and execute:
+-- Connect to the dms database and execute:
 CREATE EXTENSION IF NOT EXISTS vector;
 
 -- Verify:
@@ -44,4 +44,4 @@ SELECT extname FROM pg_extension;
 ```
 
 8. Run the apps
-• Start FastAPI: uv run uvicorn trust_ai.main:app --reload
+• Start FastAPI: uv run uvicorn dms.main:app --reload

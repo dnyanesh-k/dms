@@ -1,21 +1,21 @@
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: trustai-postgres
+    container_name: dms-postgres
     environment:
-      POSTGRES_DB: trustai
-      POSTGRES_USER: trustai
-      POSTGRES_PASSWORD: trustai123
+      POSTGRES_DB: dms
+      POSTGRES_USER: dms
+      POSTGRES_PASSWORD: dms123
     ports:
       - "5432:5432"
     volumes:
-      - trustai_data:/var/lib/postgresql/data
+      - dms_data:/var/lib/postgresql/data
   
   pgadmin:
     image: dpage/pgadmin4
-    container_name: trustai-pgadmin
+    container_name: dms-pgadmin
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@trustai.com
+      PGADMIN_DEFAULT_EMAIL: admin@dms.com
       PGADMIN_DEFAULT_PASSWORD: admin123
     ports:
       - "5050:80"
@@ -23,4 +23,4 @@ services:
       - postgres
 
 volumes:
-  trustai_data:
+  dms_data:

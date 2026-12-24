@@ -35,7 +35,7 @@ async def lifespan(app: FastAPI):
         # SHUTDOWN
         await engine.dispose()
 
-        print("TrustAI database connections disposed.")
+        print("DMS database connections disposed.")
 
 app = FastAPI(
     title=settings.APP_NAME,

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from trust_ai.api.dependencies import get_db
+from dms.api.dependencies import get_db
 
 router = APIRouter(tags=["Health"])
 

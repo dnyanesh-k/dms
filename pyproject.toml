@@ -1,5 +1,5 @@
 [project]
-name = "trust-ai"
+name = "dms"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -24,7 +24,7 @@ dependencies = [
 ]
 
 [project.scripts]
-trust-ai = "trust_ai:main"
+dms = "dms:main"
 
 [build-system]
 requires = ["uv_build>=0.12.22,<0.13.0"]
