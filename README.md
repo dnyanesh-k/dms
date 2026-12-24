@@ -10,6 +10,6 @@ uv add fastapi uvicorn sqlalchemy "psycopg[binary]" pgvector alembic pydantic-se
 uv add --dev pytest httpx
 ```
 3. Run the apps
-• Start FastAPI: uv run uvicorn app.main:app --reload
+• Start FastAPI: uv run uvicorn trust_ai.main:app --reload
 • Run migrations: uv run alembic upgrade head
 • Run tests: uv run pytest
