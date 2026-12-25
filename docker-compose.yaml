@@ -36,7 +36,17 @@ services:
       - localstack_data:/var/lib/localstack
       - ./localstack/init/ready.d:/etc/localstack/init/ready.d
 
+  redis:
+    image: redis:7-alpine
+    container_name: dms-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
 
 volumes:
   dms_data:
   localstack_data:
+  redis_data:

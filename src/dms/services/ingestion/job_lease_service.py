@@ -2,19 +2,23 @@
 
 from datetime import datetime, timedelta, timezone
 import uuid
+import logging
+from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import select, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from dms.models.document_version import DocumentVersion
+from dms.models.document_version import DocumentVersion, DocumentVersionStatus
 from dms.models.ingestion_job import IngestionJob, IngestionJobStatus
 import asyncio
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
+from dms.models.outbox_event import OutboxEvent, OutboxEventStatus
 
 class LeaseLostError(Exception):
     """Raised when a worker loses ownership of its job lease."""
 
+logger = logging.getLogger(__name__)
 
 class JobLeaseService:
     def __init__(
@@ -38,6 +42,7 @@ class JobLeaseService:
             select(IngestionJob)
             .where(IngestionJob.id == job_id)
             .with_for_update()
+            .execution_options(populate_existing=True)
         )
         job = job_result.scalar_one_or_none()
 
@@ -53,6 +58,7 @@ class JobLeaseService:
             select(DocumentVersion)
             .where(DocumentVersion.id == job.document_version_id)
             .with_for_update()
+            .execution_options(populate_existing=True)
         )
         version = version_result.scalar_one_or_none()
 
@@ -87,8 +93,6 @@ class JobLeaseService:
         version.status = version.status.__class__("processing")
 
         await db.commit()
-        # await db.refresh(job)
-        # await db.refresh(version)
 
         return job, version
 
@@ -122,16 +126,17 @@ class JobLeaseService:
 
         await db.commit()
         return job.lease_expires_at
-
+    
     async def recover_expired_jobs(
         self,
-        db: AsyncSession,
-        batch_size: int = 100,
-    ) -> list[uuid.UUID]:
-        """Return expired processing jobs to the pending queue."""
-
-        now = self._now()
-
+        db,
+        batch_size: int = 50,
+        max_attempts: int = 3,
+    ) -> int:
+        """Recover expired ingestion leases and enqueue retries atomically."""
+    
+        now = datetime.now(timezone.utc)
+    
         result = await db.execute(
             select(IngestionJob)
             .where(
@@ -143,41 +148,105 @@ class JobLeaseService:
             .limit(batch_size)
             .with_for_update(skip_locked=True)
         )
-
+    
         jobs = result.scalars().all()
-        recovered_ids = []
+        recovered_count = 0
+    
+        try:
+            for job in jobs:
+                version_result = await db.execute(
+                    select(DocumentVersion)
+                    .where(
+                        DocumentVersion.id == job.document_version_id
+                    )
+                    .with_for_update()
+                )
+                version = version_result.scalar_one_or_none()
+    
+                if version is None:
+                    job.status = IngestionJobStatus.FAILED
+                    job.error_message = "Document version not found during lease recovery."
+                    job.error_code = "VERSION_NOT_FOUND"
+                    job.completed_at = now
+                    job.heartbeat_at = None
+                    job.lease_expires_at = None
+                    continue
+    
+                next_attempt = job.attempt_number + 1
+    
+                if next_attempt >= max_attempts:
+                    job.status = IngestionJobStatus.FAILED
+                    job.error_message = "Maximum ingestion attempts reached after worker lease expiry."
+                    job.error_code = "MAX_ATTEMPTS_EXCEEDED"
+                    job.completed_at = now
+                    job.heartbeat_at = None
+                    job.lease_expires_at = None
+                    version.status = DocumentVersionStatus.FAILED
+                    continue
+    
+                job.status = IngestionJobStatus.PENDING
+                job.attempt_number = next_attempt
+                job.started_at = None
+                job.completed_at = None
+                job.heartbeat_at = None
+                job.lease_expires_at = None
+                job.error_message = None
+                job.error_code = None
+    
+                version.status = DocumentVersionStatus.PROCESSING
+    
+                db.add(
+                    OutboxEvent(
+                        id=uuid.uuid4(),
+                        event_type="ingestion.requested",
+                        aggregate_type="ingestion_job",
+                        aggregate_id=job.id,
+                        deduplication_key=(
+                            f"ingestion.requested:{job.id}:attempt:{next_attempt}"
+                        ),
+                        payload={"job_id": str(job.id)},
+                        status=OutboxEventStatus.PENDING,
+                        available_at=now,
+                    )
+                )
+    
+                recovered_count += 1
+    
+            await db.commit()
+            return recovered_count
+    
+        except Exception:
+            await db.rollback()
+            raise
 
-        for job in jobs:
-            job.status = IngestionJobStatus.PENDING
-            job.attempt_number += 1
-            job.started_at = None
-            job.heartbeat_at = None
-            job.lease_expires_at = None
-            job.error_message = None
-            job.error_code = None
-            recovered_ids.append(job.id)
-
-        await db.commit()
-        return recovered_ids
 
     async def heartbeat_loop(
         self,
-        session_factory,
-        job_id: uuid.UUID,
+        session_factory: async_sessionmaker[AsyncSession],
+        job_id: UUID,
         stop_event: asyncio.Event,
         interval_seconds: int = 60,
     ) -> None:
-        """Renew the lease until stopped or ownership is lost."""
-
+        """Renew a processing job lease until stopped or ownership is lost."""
+    
         while not stop_event.is_set():
             try:
                 await asyncio.wait_for(
                     stop_event.wait(),
                     timeout=interval_seconds,
                 )
-                return
+                break
             except asyncio.TimeoutError:
                 pass
-
-            async with session_factory() as db:
-                await self.heartbeat(db, job_id)
+    
+            try:
+                async with session_factory() as db:
+                    renewed = await self.heartbeat(db, job_id)
+    
+                if not renewed:
+                    logger.error("Job lease lost: %s", job_id)
+                    return
+    
+            except Exception:
+                logger.exception("Heartbeat failed for job %s", job_id)
+                return

@@ -42,10 +42,13 @@ CREATE EXTENSION IF NOT EXISTS vector;
 -- Verify:
 SELECT extname FROM pg_extension;
 ```
+> docker exec dms-localstack awslocal s3 ls s3://dms-documents/ --recursive
 
 8. Run the apps
 • Start FastAPI: uv run uvicorn dms.main:app --reload
+> Start the celery: uv run celery -A dms.tasks.celery_app:celery_app worker --loglevel=info --pool=solo
 
+> Start the outbox dispatcher: 
 9. add alemic dependency and initialize
 ```bash
 uv add alembic

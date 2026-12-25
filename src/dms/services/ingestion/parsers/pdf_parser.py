@@ -8,7 +8,7 @@
 
 from pathlib import Path
 
-import fitz
+import pymupdf
 
 from dms.services.ingestion.parsers.base import (
     DocumentParser,
@@ -35,7 +35,7 @@ class PDFParser(DocumentParser):
         pages = []
         warnings = []
 
-        with fitz.open(path) as pdf:
+        with pymupdf.open(path) as pdf:
 
             if pdf.is_encrypted:
                 raise ValueError("Encrypted PDF files are not supported.")

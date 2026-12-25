@@ -16,9 +16,9 @@ from dms.models.document import Document
 from dms.models.document_version import DocumentVersion
 from dms.models.ingestion_job import IngestionJob
 from dms.models.document_chunk import DocumentChunk
+from dms.models.outbox_event import OutboxEvent
 
 from dms.services.storage import get_storage_backend
-
 
 @pytest_asyncio.fixture
 async def db_engine():

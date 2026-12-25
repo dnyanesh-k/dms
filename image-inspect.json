@@ -1,0 +1,172 @@
+[
+    {
+        "Id": "sha256:5e6c30038fa26c461916c2d6bbb3f6cb4c995db2f8fcacd84d803254dfae8a6d",
+        "RepoTags": [
+            "localstack/localstack:latest"
+        ],
+        "RepoDigests": [
+            "localstack/localstack@sha256:349da56192e867d06d2abb12738922be402bbd2d547f96e352ea6520bd1a51e3"
+        ],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-23T14:56:47.467168148Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "443/tcp": {},
+                "4510/tcp": {},
+                "4511/tcp": {},
+                "4512/tcp": {},
+                "4513/tcp": {},
+                "4514/tcp": {},
+                "4515/tcp": {},
+                "4516/tcp": {},
+                "4517/tcp": {},
+                "4518/tcp": {},
+                "4519/tcp": {},
+                "4520/tcp": {},
+                "4521/tcp": {},
+                "4522/tcp": {},
+                "4523/tcp": {},
+                "4524/tcp": {},
+                "4525/tcp": {},
+                "4526/tcp": {},
+                "4527/tcp": {},
+                "4528/tcp": {},
+                "4529/tcp": {},
+                "4530/tcp": {},
+                "4531/tcp": {},
+                "4532/tcp": {},
+                "4533/tcp": {},
+                "4534/tcp": {},
+                "4535/tcp": {},
+                "4536/tcp": {},
+                "4537/tcp": {},
+                "4538/tcp": {},
+                "4539/tcp": {},
+                "4540/tcp": {},
+                "4541/tcp": {},
+                "4542/tcp": {},
+                "4543/tcp": {},
+                "4544/tcp": {},
+                "4545/tcp": {},
+                "4546/tcp": {},
+                "4547/tcp": {},
+                "4548/tcp": {},
+                "4549/tcp": {},
+                "4550/tcp": {},
+                "4551/tcp": {},
+                "4552/tcp": {},
+                "4553/tcp": {},
+                "4554/tcp": {},
+                "4555/tcp": {},
+                "4556/tcp": {},
+                "4557/tcp": {},
+                "4558/tcp": {},
+                "4559/tcp": {},
+                "4566/tcp": {},
+                "53/tcp": {},
+                "5678/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/root/.local/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+                "USER=localstack",
+                "PYTHONUNBUFFERED=1",
+                "RUNTIME_COMPONENTS=fusion",
+                "SHUTDOWN_TIMEOUT=60",
+                "LOCALSTACK_BUILD_DATE=2026-12-23",
+                "LOCALSTACK_BUILD_GIT_HASH=12b43f26",
+                "LOCALSTACK_BUILD_VERSION=2026.12.2"
+            ],
+            "Cmd": null,
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "bash -c 'python3 -c \"import sys, urllib.request as u; u.build_opener(u.ProxyHandler({})).open(sys.argv[1], timeout=2)\" \"http://localhost:$([[ $GATEWAY_LISTEN =~ :([0-9]+)$ ]]; echo ${BASH_REMATCH[1]:-4566})/_localstack/health\" 2>/dev/null'"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 10000000000,
+                "StartPeriod": 15000000000,
+                "Retries": 5
+            },
+            "Image": "",
+            "Volumes": {
+                "/var/lib/localstack": {}
+            },
+            "WorkingDir": "/opt/code/localstack/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "authors": "LocalStack Contributors",
+                "description": "LocalStack Docker image",
+                "maintainer": "LocalStack Team (info@localstack.cloud)"
+            },
+            "Shell": [
+                "/bin/bash",
+                "-c"
+            ]
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 1120111616,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/6fd36d12bce24e0db7694b145e641bfa175d55b316e3e633ed81da921d82b441/diff:/var/lib/docker/overlay2/1accdfe9e78c78a5bdbd220195e2bff6743dda21b9382bda065f7280affceb71/diff:/var/lib/docker/overlay2/92e90c785af50762055e36017e6e1d1af9c690988cde9b22cc71e8893e343242/diff:/var/lib/docker/overlay2/5df56360f1421f28727e2a899241debe979b9aa4f219ee385418fac4ebed93cb/diff:/var/lib/docker/overlay2/6b8ceef3eb9bbe267800f319319195b83d369e09aed195ef538fbdf6f2728e1c/diff:/var/lib/docker/overlay2/0ce5242705985a24da99dcbaf5d6a3b3d58f73d2db8c1e97b31ec22e769dea32/diff:/var/lib/docker/overlay2/e3de81813892fb617e9b0cfccfd19d1d025d0f9ec59401284317fdf7cb0dd428/diff:/var/lib/docker/overlay2/a405ad031294a21cae22a29a390bb8e7e3040dc35fc8b79aed2fda6b642fc353/diff:/var/lib/docker/overlay2/ca4183482404ce880e8e83b2862a2a79c61abd677bd882ea6db266cb32baf48a/diff:/var/lib/docker/overlay2/79dfce31b6535e94f9e80ed99b4418e3e88fbdadddae27a737dd219e728ab1d0/diff:/var/lib/docker/overlay2/3f35c3ba85af7c2c160b2e61444855efa6f7f583b9a23f0c75bcde2822e1562b/diff:/var/lib/docker/overlay2/3cc4b68b134a619744a6989e35b311f28af593e1611e46c5123fc92160b62b56/diff:/var/lib/docker/overlay2/3a8edd668ba155d625abbe298a208c1f4fdc65dabe2fbadfdb052fe42476665d/diff:/var/lib/docker/overlay2/d8de14bdcf5db00963673d669bbc24c2a9907173a483ffcef01404f60e3f852a/diff:/var/lib/docker/overlay2/89d12c532c2298f4b0d132b81295f91599976904363d1b1f9888af946c1f6917/diff:/var/lib/docker/overlay2/47a0095a7a4dd746d374462979c34fa156bae609aa73b0e1e266d75ea91e2783/diff:/var/lib/docker/overlay2/d9527d5bc7c06bd42333c47c7988949afc7271517d753c70276e7010feb7be26/diff:/var/lib/docker/overlay2/d282f376b2db7638796ddf909d0a286bc12af2e74d63e7289494fe880ba1a0e4/diff:/var/lib/docker/overlay2/5275c1b9466e76435572bfd0d6d8eb83cd97db9df589bef185912c991028c5a3/diff:/var/lib/docker/overlay2/e5de9807c1d4047bb267a906719ed9a65cab42eb961035c7b35ead59d7228b57/diff:/var/lib/docker/overlay2/9ae3e1b1d5dd71198bae897275477b44283a130d116c28be4ac0a34c30297def/diff:/var/lib/docker/overlay2/f5600f01da175f7f3c223ec9234febfe7b10d4a926ce8c1f93544491b9ab7b71/diff:/var/lib/docker/overlay2/d288c2f15a37f09465bf9ea9a953e2dddc5d5ca825bb13b3693804d82ad20cac/diff:/var/lib/docker/overlay2/2871aa023753d9f902702a9f7c70b3bf3b8a4903fd1cf708ab2f58d92467a14b/diff:/var/lib/docker/overlay2/e5c7c688832dc44e2c8d3726b05db187bc789bbd3bbecd05e6efb4062572f83a/diff",
+                "MergedDir": "/var/lib/docker/overlay2/e26f5a71e6d6c860058c502e3028b68a65a6615b418c62e8564ca799f4fcebd7/merged",
+                "UpperDir": "/var/lib/docker/overlay2/e26f5a71e6d6c860058c502e3028b68a65a6615b418c62e8564ca799f4fcebd7/diff",
+                "WorkDir": "/var/lib/docker/overlay2/e26f5a71e6d6c860058c502e3028b68a65a6615b418c62e8564ca799f4fcebd7/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+                "sha256:44c47efe01a11b4195ee9e7ec5f9a2b5d3470b9d598a60e249274490a466289a",
+                "sha256:4a70c909e606e9b43c928c8e3a4e2597f16851acb82fe02120cd6cf54bc6b79e",
+                "sha256:38d5992455ab6eb72ae9048fbf38b995a0158315199c3be290c129bd76b6f69d",
+                "sha256:f9fde4db7d59a915fcf014729c0e5cab9a9dc2fc729c4db3dc496002adccd80a",
+                "sha256:aa2d6eeb300f1d174a00bae526a0755f0344c5858db1a35fd97e476c491919ed",
+                "sha256:ee2a3ae2de9f4f6ed629869690448314a5fd9be377a2be2cbcf0243b2797896a",
+                "sha256:1b497c456cbeeef1108494dfebdba2adbb1821977eef142b48224399d28a399a",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:206c2c3e401cb264565f165482c3e8463a6669eb737899c878d835c981462bf6",
+                "sha256:6b7a9687fbc3b531678879181b98a3bd8f020977bbdcf2dc3d4d79fa267efdfe",
+                "sha256:98d23cebea072fdd2e7d9d57eee1da37d2d9786e43804e7907312bb2bb59ea5d",
+                "sha256:3c7e67122ba2a4f33dabad9acda71afcf993b7def34b706df37f9744fec94dce",
+                "sha256:84c5847d60b947fb9f67d06ee8fa6bef279a76f4283266baf6d8f77236e4d30e",
+                "sha256:48a393f4e69d79fa419142377a7ee638f31b9539674e010af6b1114890367bad",
+                "sha256:931df47bc4efb38a924af9fb6f43ddc9dd2997eee1e151229a7a6d75c366b229",
+                "sha256:5d642df600bd1704f77650c68d6c0910ee8b2208e106713e16845f22cc61adc1",
+                "sha256:9034dcc80f59a687b74040dd0a4558fb26e684ab68eb60a505e80c262f34611a",
+                "sha256:ba2efb89e1b5a418241d94da641b537d6a6f4af15b0a82e0edf35f4e8acec0c3",
+                "sha256:984815f0837e8fb54142f86d040165de3586f8996b5f049da34cc1ef48a2c7ba",
+                "sha256:d5edccf0dd51fc06bbde3f820c32e93f77dffc1f6bcb6fef0bff60730923b415",
+                "sha256:2337cefd66c59572fded48d0d2a961b534efc5e9c2f99943ee888b7f4abfe5bc",
+                "sha256:06bfdf478039ea109af95716bafff0c43916ec0a11d5aa189fcf23ad6e631202",
+                "sha256:77500032da28b79055dbe128362341c73643725f5d7aee4b408624c7943e8cc3",
+                "sha256:58c6c850e64863ee5dac53089b6f6e2f697810f933c2d955ea537b3b4090f402",
+                "sha256:7e711c9b4aa012f0b91c0a0441cbc4094fd3bf6cb759f4e49b1982dc204f730d"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "0001-01-01T00:00:00Z"
+        }
+    }
+]

@@ -1,0 +1,433 @@
+[
+    {
+        "Id": "77c68171cb573ca8bcc9c589b925380b1e552b5acda8c3e877a5bbed6947fe77",
+        "Created": "2026-12-24T13:49:37.497536556Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 602,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-25T14:18:20.168798307Z",
+            "FinishedAt": "2026-12-25T14:16:39.052411113Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-25T14:48:06.53025694Z",
+                        "End": "2026-12-25T14:48:06.669182096Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-25T14:48:17.452753915Z",
+                        "End": "2026-12-25T14:48:17.578449522Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-25T14:48:27.579365411Z",
+                        "End": "2026-12-25T14:48:27.712867767Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-25T14:48:37.714010574Z",
+                        "End": "2026-12-25T14:48:37.861878774Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-25T14:48:48.612217602Z",
+                        "End": "2026-12-25T14:48:48.758437501Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:5e6c30038fa26c461916c2d6bbb3f6cb4c995db2f8fcacd84d803254dfae8a6d",
+        "ResolvConfPath": "/var/lib/docker/containers/77c68171cb573ca8bcc9c589b925380b1e552b5acda8c3e877a5bbed6947fe77/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/77c68171cb573ca8bcc9c589b925380b1e552b5acda8c3e877a5bbed6947fe77/hostname",
+        "HostsPath": "/var/lib/docker/containers/77c68171cb573ca8bcc9c589b925380b1e552b5acda8c3e877a5bbed6947fe77/hosts",
+        "LogPath": "/var/lib/docker/containers/77c68171cb573ca8bcc9c589b925380b1e552b5acda8c3e877a5bbed6947fe77/77c68171cb573ca8bcc9c589b925380b1e552b5acda8c3e877a5bbed6947fe77-json.log",
+        "Name": "/dms-localstack",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "C:\\Users\\dnyan\\ai\\dms\\localstack\\init\\ready.d:/etc/localstack/init/ready.d:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "dms_default",
+            "PortBindings": {
+                "4566/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "4566"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "volume",
+                    "Source": "dms_localstack_data",
+                    "Target": "/var/lib/localstack",
+                    "VolumeOptions": {}
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/0feaae5e1ec213d58516a9f6407c3e391c44673c14a25f582fafa4163df0d83f-init/diff:/var/lib/docker/overlay2/e26f5a71e6d6c860058c502e3028b68a65a6615b418c62e8564ca799f4fcebd7/diff:/var/lib/docker/overlay2/6fd36d12bce24e0db7694b145e641bfa175d55b316e3e633ed81da921d82b441/diff:/var/lib/docker/overlay2/1accdfe9e78c78a5bdbd220195e2bff6743dda21b9382bda065f7280affceb71/diff:/var/lib/docker/overlay2/92e90c785af50762055e36017e6e1d1af9c690988cde9b22cc71e8893e343242/diff:/var/lib/docker/overlay2/5df56360f1421f28727e2a899241debe979b9aa4f219ee385418fac4ebed93cb/diff:/var/lib/docker/overlay2/6b8ceef3eb9bbe267800f319319195b83d369e09aed195ef538fbdf6f2728e1c/diff:/var/lib/docker/overlay2/0ce5242705985a24da99dcbaf5d6a3b3d58f73d2db8c1e97b31ec22e769dea32/diff:/var/lib/docker/overlay2/e3de81813892fb617e9b0cfccfd19d1d025d0f9ec59401284317fdf7cb0dd428/diff:/var/lib/docker/overlay2/a405ad031294a21cae22a29a390bb8e7e3040dc35fc8b79aed2fda6b642fc353/diff:/var/lib/docker/overlay2/ca4183482404ce880e8e83b2862a2a79c61abd677bd882ea6db266cb32baf48a/diff:/var/lib/docker/overlay2/79dfce31b6535e94f9e80ed99b4418e3e88fbdadddae27a737dd219e728ab1d0/diff:/var/lib/docker/overlay2/3f35c3ba85af7c2c160b2e61444855efa6f7f583b9a23f0c75bcde2822e1562b/diff:/var/lib/docker/overlay2/3cc4b68b134a619744a6989e35b311f28af593e1611e46c5123fc92160b62b56/diff:/var/lib/docker/overlay2/3a8edd668ba155d625abbe298a208c1f4fdc65dabe2fbadfdb052fe42476665d/diff:/var/lib/docker/overlay2/d8de14bdcf5db00963673d669bbc24c2a9907173a483ffcef01404f60e3f852a/diff:/var/lib/docker/overlay2/89d12c532c2298f4b0d132b81295f91599976904363d1b1f9888af946c1f6917/diff:/var/lib/docker/overlay2/47a0095a7a4dd746d374462979c34fa156bae609aa73b0e1e266d75ea91e2783/diff:/var/lib/docker/overlay2/d9527d5bc7c06bd42333c47c7988949afc7271517d753c70276e7010feb7be26/diff:/var/lib/docker/overlay2/d282f376b2db7638796ddf909d0a286bc12af2e74d63e7289494fe880ba1a0e4/diff:/var/lib/docker/overlay2/5275c1b9466e76435572bfd0d6d8eb83cd97db9df589bef185912c991028c5a3/diff:/var/lib/docker/overlay2/e5de9807c1d4047bb267a906719ed9a65cab42eb961035c7b35ead59d7228b57/diff:/var/lib/docker/overlay2/9ae3e1b1d5dd71198bae897275477b44283a130d116c28be4ac0a34c30297def/diff:/var/lib/docker/overlay2/f5600f01da175f7f3c223ec9234febfe7b10d4a926ce8c1f93544491b9ab7b71/diff:/var/lib/docker/overlay2/d288c2f15a37f09465bf9ea9a953e2dddc5d5ca825bb13b3693804d82ad20cac/diff:/var/lib/docker/overlay2/2871aa023753d9f902702a9f7c70b3bf3b8a4903fd1cf708ab2f58d92467a14b/diff:/var/lib/docker/overlay2/e5c7c688832dc44e2c8d3726b05db187bc789bbd3bbecd05e6efb4062572f83a/diff",
+                "MergedDir": "/var/lib/docker/overlay2/0feaae5e1ec213d58516a9f6407c3e391c44673c14a25f582fafa4163df0d83f/merged",
+                "UpperDir": "/var/lib/docker/overlay2/0feaae5e1ec213d58516a9f6407c3e391c44673c14a25f582fafa4163df0d83f/diff",
+                "WorkDir": "/var/lib/docker/overlay2/0feaae5e1ec213d58516a9f6407c3e391c44673c14a25f582fafa4163df0d83f/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "C:\\Users\\dnyan\\ai\\dms\\localstack\\init\\ready.d",
+                "Destination": "/etc/localstack/init/ready.d",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "volume",
+                "Name": "dms_localstack_data",
+                "Source": "/var/lib/docker/volumes/dms_localstack_data/_data",
+                "Destination": "/var/lib/localstack",
+                "Driver": "local",
+                "Mode": "z",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "77c68171cb57",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "443/tcp": {},
+                "4510/tcp": {},
+                "4511/tcp": {},
+                "4512/tcp": {},
+                "4513/tcp": {},
+                "4514/tcp": {},
+                "4515/tcp": {},
+                "4516/tcp": {},
+                "4517/tcp": {},
+                "4518/tcp": {},
+                "4519/tcp": {},
+                "4520/tcp": {},
+                "4521/tcp": {},
+                "4522/tcp": {},
+                "4523/tcp": {},
+                "4524/tcp": {},
+                "4525/tcp": {},
+                "4526/tcp": {},
+                "4527/tcp": {},
+                "4528/tcp": {},
+                "4529/tcp": {},
+                "4530/tcp": {},
+                "4531/tcp": {},
+                "4532/tcp": {},
+                "4533/tcp": {},
+                "4534/tcp": {},
+                "4535/tcp": {},
+                "4536/tcp": {},
+                "4537/tcp": {},
+                "4538/tcp": {},
+                "4539/tcp": {},
+                "4540/tcp": {},
+                "4541/tcp": {},
+                "4542/tcp": {},
+                "4543/tcp": {},
+                "4544/tcp": {},
+                "4545/tcp": {},
+                "4546/tcp": {},
+                "4547/tcp": {},
+                "4548/tcp": {},
+                "4549/tcp": {},
+                "4550/tcp": {},
+                "4551/tcp": {},
+                "4552/tcp": {},
+                "4553/tcp": {},
+                "4554/tcp": {},
+                "4555/tcp": {},
+                "4556/tcp": {},
+                "4557/tcp": {},
+                "4558/tcp": {},
+                "4559/tcp": {},
+                "4566/tcp": {},
+                "53/tcp": {},
+                "5678/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "LOCALSTACK_AUTH_TOKEN=ls-PavUjUzU-7843-3101-SezI-LACajEKIc883",
+                "PERSISTENCE=1",
+                "SERVICES=s3",
+                "AWS_DEFAULT_REGION=us-east-1",
+                "PATH=/root/.local/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+                "USER=localstack",
+                "PYTHONUNBUFFERED=1",
+                "RUNTIME_COMPONENTS=fusion",
+                "SHUTDOWN_TIMEOUT=60",
+                "LOCALSTACK_BUILD_DATE=2026-12-23",
+                "LOCALSTACK_BUILD_GIT_HASH=12b43f26",
+                "LOCALSTACK_BUILD_VERSION=2026.12.2"
+            ],
+            "Cmd": null,
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "bash -c 'python3 -c \"import sys, urllib.request as u; u.build_opener(u.ProxyHandler({})).open(sys.argv[1], timeout=2)\" \"http://localhost:$([[ $GATEWAY_LISTEN =~ :([0-9]+)$ ]]; echo ${BASH_REMATCH[1]:-4566})/_localstack/health\" 2\u003e/dev/null'"
+                ],
+                "Interval": 10000000000,
+                "Timeout": 10000000000,
+                "StartPeriod": 15000000000,
+                "Retries": 5
+            },
+            "Image": "localstack/localstack:latest",
+            "Volumes": {
+                "/var/lib/localstack": {}
+            },
+            "WorkingDir": "/opt/code/localstack/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "authors": "LocalStack Contributors",
+                "com.docker.compose.config-hash": "70d66f11a70aa9d1e7c7c604467497502fcc89aeeb378063c13ab75e0fe43116",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:5e6c30038fa26c461916c2d6bbb3f6cb4c995db2f8fcacd84d803254dfae8a6d",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "dms",
+                "com.docker.compose.project.config_files": "C:\\Users\\dnyan\\ai\\dms\\docker-compose.yaml",
+                "com.docker.compose.project.working_dir": "C:\\Users\\dnyan\\ai\\dms",
+                "com.docker.compose.replace": "343facf85fbbd06f00a3533b906d7519e51fd26b25afff69ef62ec1fa6ebc8c0",
+                "com.docker.compose.service": "localstack",
+                "com.docker.compose.version": "2.29.1",
+                "description": "LocalStack Docker image",
+                "maintainer": "LocalStack Team (info@localstack.cloud)"
+            }
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "c2bf6959f85a0005fed9261f06aca8f6d877a93f63e4a3cba9908f0f98789e4b",
+            "SandboxKey": "/var/run/docker/netns/c2bf6959f85a",
+            "Ports": {
+                "443/tcp": null,
+                "4510/tcp": null,
+                "4511/tcp": null,
+                "4512/tcp": null,
+                "4513/tcp": null,
+                "4514/tcp": null,
+                "4515/tcp": null,
+                "4516/tcp": null,
+                "4517/tcp": null,
+                "4518/tcp": null,
+                "4519/tcp": null,
+                "4520/tcp": null,
+                "4521/tcp": null,
+                "4522/tcp": null,
+                "4523/tcp": null,
+                "4524/tcp": null,
+                "4525/tcp": null,
+                "4526/tcp": null,
+                "4527/tcp": null,
+                "4528/tcp": null,
+                "4529/tcp": null,
+                "4530/tcp": null,
+                "4531/tcp": null,
+                "4532/tcp": null,
+                "4533/tcp": null,
+                "4534/tcp": null,
+                "4535/tcp": null,
+                "4536/tcp": null,
+                "4537/tcp": null,
+                "4538/tcp": null,
+                "4539/tcp": null,
+                "4540/tcp": null,
+                "4541/tcp": null,
+                "4542/tcp": null,
+                "4543/tcp": null,
+                "4544/tcp": null,
+                "4545/tcp": null,
+                "4546/tcp": null,
+                "4547/tcp": null,
+                "4548/tcp": null,
+                "4549/tcp": null,
+                "4550/tcp": null,
+                "4551/tcp": null,
+                "4552/tcp": null,
+                "4553/tcp": null,
+                "4554/tcp": null,
+                "4555/tcp": null,
+                "4556/tcp": null,
+                "4557/tcp": null,
+                "4558/tcp": null,
+                "4559/tcp": null,
+                "4566/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "4566"
+                    }
+                ],
+                "53/tcp": null,
+                "5678/tcp": null
+            },
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "dms_default": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "dms-localstack",
+                        "localstack"
+                    ],
+                    "MacAddress": "02:42:ac:12:00:04",
+                    "DriverOpts": null,
+                    "NetworkID": "9c14dc5fc456f4b6390c5a33f2a38e812fbefb5642a61dfbce2f168a56ec9c59",
+                    "EndpointID": "22fa61a1ba5c5471ec8c5aba2db46d407ccc1767f7fd76e3b08f41a45afb3e84",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.4",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "dms-localstack",
+                        "localstack",
+                        "77c68171cb57"
+                    ]
+                }
+            }
+        }
+    }
+]
