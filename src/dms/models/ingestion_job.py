@@ -1,3 +1,4 @@
+"""Ingestion job database model."""
 
 import enum
 import uuid
@@ -35,7 +36,6 @@ class IngestionJob(Base):
         UUID(as_uuid=True),
         primary_key=True,
         default=uuid.uuid4,
-        server_default=func.gen_random_uuid(),
     )
 
     document_version_id: Mapped[uuid.UUID] = mapped_column(
@@ -49,11 +49,8 @@ class IngestionJob(Base):
             IngestionJobStatus,
             name="ingestion_job_status",
             native_enum=False,
-            values_callable=lambda enum_cls: [
-                member.value for member in enum_cls
-            ],
+            values_callable=lambda enum_cls: [item.value for item in enum_cls],
             create_constraint=True,
-            validate_strings=True,
         ),
         nullable=False,
         default=IngestionJobStatus.PENDING,
@@ -64,58 +61,51 @@ class IngestionJob(Base):
         Integer,
         nullable=False,
         default=1,
-        server_default="1",
     )
 
-    error_message: Mapped[str | None] = mapped_column(
-        Text,
-        nullable=True,
-    )
-
-    error_code: Mapped[str | None] = mapped_column(
-        String(100),
-        nullable=True,
-    )
+    error_message: Mapped[str | None] = mapped_column(Text)
+    error_code: Mapped[str | None] = mapped_column(String(100))
 
     started_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True,
+        DateTime(timezone=True)
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
     )
 
-    completed_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True,
+    heartbeat_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
+    )
+    lease_expires_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True)
     )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        nullable=False,
         server_default=func.now(),
+        nullable=False,
     )
-
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
-        nullable=False,
         server_default=func.now(),
         onupdate=func.now(),
+        nullable=False,
     )
 
     __table_args__ = (
         CheckConstraint(
-            "attempt_number > 0",
-            name="ck_ingestion_job_attempt_positive",
-        ),
-        CheckConstraint(
             "completed_at IS NULL OR started_at IS NOT NULL",
             name="ck_ingestion_job_completion_requires_start",
+        ),
+        CheckConstraint(
+            "attempt_number > 0",
+            name="ck_ingestion_job_attempt_positive",
         ),
         Index(
             "ix_ingestion_jobs_version_status",
             "document_version_id",
             "status",
         ),
-        Index(
-            "ix_ingestion_jobs_created_at",
-            "created_at",
-        ),
+        Index("ix_ingestion_jobs_created_at", "created_at"),
+        Index("ix_ingestion_jobs_lease_expires_at", "lease_expires_at"),
     )

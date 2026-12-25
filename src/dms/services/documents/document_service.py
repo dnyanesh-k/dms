@@ -19,7 +19,7 @@ from dms.models.ingestion_job import (
 )
 from dms.services.documents.validation import validate_file
 from dms.services.storage import get_storage_backend
-
+from dms.models.outbox_event import OutboxEvent, OutboxEventStatus
 
 logger = logging.getLogger(__name__)
 
@@ -108,15 +108,29 @@ async def upload_document(
 
         # 9. Create ingestion job
         ingestion_job = IngestionJob(
+            id=uuid4(),
             document_version_id=version_id,
             status=IngestionJobStatus.PENDING,
             attempt_number=1,
         )
+        db.add(ingestion_job)
+        
+        outbox_event = OutboxEvent(
+            event_type="ingestion.requested",
+            aggregate_type="ingestion_job",
+            aggregate_id=ingestion_job.id,
+            deduplication_key=f"ingestion.requested:{ingestion_job}",
+            payload={
+                "job_id": str(ingestion_job.id),
+            },
+            status=OutboxEventStatus.PENDING,
+        )
+
+        db.add(outbox_event)
 
         db.add_all([
             document,
             document_version,
-            ingestion_job,
         ])
 
         # 10. Persist all three records

@@ -2,6 +2,7 @@
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
+import uuid
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from dms.services.ingestion.chunking_service import ChunkRecord
@@ -129,3 +130,15 @@ async def test_page_numbers_can_be_null(db, service):
 
     assert records[0].start_page is None
     assert records[0].end_page is None
+
+@pytest.mark.asyncio
+async def test_empty_chunks(db_session):
+    service = ChunkPersistenceService()
+
+    result = await service.persist_chunks(
+        db_session,
+        uuid.uuid4(),
+        [],
+    )
+
+    assert result == []

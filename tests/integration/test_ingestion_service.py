@@ -208,3 +208,34 @@ async def test_ingestion_rejects_non_pending_job(db_session):
 
     await db_session.refresh(job)
     assert job.status == IngestionJobStatus.COMPLETED
+
+
+@pytest.mark.asyncio
+async def test_prevents_two_jobs_processing_same_version(db_session):
+    document, version, first_job = await create_ingestion_records(
+        db_session
+    )
+
+    second_job = IngestionJob(
+        document_version_id=version.id,
+        status=IngestionJobStatus.PENDING,
+        attempt_number=2,
+    )
+    db_session.add(second_job)
+    await db_session.commit()
+
+    service = IngestionService(storage=FakeStorage())
+
+    # First job successfully claims the version.
+    await service._start_job(db_session, first_job.id)
+
+    # Another job cannot claim the same version.
+    with pytest.raises(ValueError, match="already being processed"):
+        await service._start_job(db_session, second_job.id)
+
+    await db_session.refresh(first_job)
+    await db_session.refresh(second_job)
+
+    assert first_job.status == IngestionJobStatus.PROCESSING
+    assert second_job.status == IngestionJobStatus.PENDING
+

@@ -147,3 +147,70 @@ async def test_persist_chunks_with_unknown_pages(
 
     assert saved.start_page is None
     assert saved.end_page is None
+
+
+@pytest.mark.asyncio
+async def test_persist_chunks_replaces_existing_chunks(db_session):
+    from sqlalchemy import select
+    from dms.models.document_chunk import DocumentChunk
+
+    document = Document(
+        title="Idempotency Test",
+        description="Testing chunk replacement",
+        category="test",
+    )
+    db_session.add(document)
+    await db_session.flush()
+
+    version = DocumentVersion(
+        document_id=document.id,
+        version_number=1,
+        file_name="test.txt",
+        storage_key="documents/test/original.txt",
+        mime_type="text/plain",
+        file_size_bytes=100,
+        file_hash="a" * 64,
+    )
+    db_session.add(version)
+    await db_session.flush()
+
+    service = ChunkPersistenceService()
+
+    original = ChunkRecord(
+        chunk_index=0,
+        content="Original content",
+        content_hash="b" * 64,
+        start_char=0,
+        end_char=16,
+        start_page=1,
+        end_page=1,
+        token_count=3,
+    )
+
+    updated = ChunkRecord(
+        chunk_index=0,
+        content="Updated content",
+        content_hash="c" * 64,
+        start_char=0,
+        end_char=15,
+        start_page=1,
+        end_page=1,
+        token_count=3,
+    )
+
+    first = EmbeddedChunk(original, [0.1] * 384)
+    second = EmbeddedChunk(updated, [0.2] * 384)
+
+    await service.persist_chunks(db_session, version.id, [first])
+    await service.persist_chunks(db_session, version.id, [second])
+    await db_session.commit()
+
+    result = await db_session.execute(
+        select(DocumentChunk).where(
+            DocumentChunk.document_version_id == version.id
+        )
+    )
+    chunks = result.scalars().all()
+
+    assert len(chunks) == 1
+    assert chunks[0].content == "Updated content"

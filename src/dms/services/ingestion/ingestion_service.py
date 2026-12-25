@@ -7,10 +7,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from dms.models.document import Document
-from dms.models.document_chunk import DocumentChunk
 from dms.models.document_version import (
     DocumentVersion,
     DocumentVersionStatus,
@@ -24,6 +23,7 @@ from dms.services.ingestion.chunk_persistence_service import (
     ChunkPersistenceService,
 )
 from dms.services.ingestion.chunking_service import ChunkingService
+from dms.services.ingestion.job_lease_service import JobLeaseService
 from dms.services.ingestion.parsers.factory import ParserFactory
 from dms.services.storage import get_storage_backend
 
@@ -46,50 +46,11 @@ class IngestionService:
         self.persistence_service = (
             persistence_service or ChunkPersistenceService()
         )
+        self.lease_service = JobLeaseService(lease_duration_seconds=300)
 
     async def _start_job(self, db: AsyncSession, job_id):
-        """Lock the job and mark it as processing."""
-        result = await db.execute(
-            select(IngestionJob)
-            .where(IngestionJob.id == job_id)
-            .with_for_update()
-        )
-        job = result.scalar_one_or_none()
-
-        if job is None:
-            raise LookupError(f"Ingestion job {job_id} not found.")
-
-        if job.status != IngestionJobStatus.PENDING:
-            raise ValueError(
-                f"Cannot process a job with status '{job.status.value}'."
-            )
-
-        version = await db.get(DocumentVersion, job.document_version_id)
-
-        if version is None:
-            raise LookupError(
-                f"Document version {job.document_version_id} not found."
-            )
-
-        if version.status not in (
-            DocumentVersionStatus.DRAFT,
-            DocumentVersionStatus.PROCESSING,
-        ):
-            raise ValueError(
-                f"Cannot ingest a version with status "
-                f"'{version.status.value}'."
-            )
-
-        job.status = IngestionJobStatus.PROCESSING
-        job.started_at = datetime.now(timezone.utc)
-        job.error_code = None
-        job.error_message = None
-
-        version.status = DocumentVersionStatus.PROCESSING
-
-        await db.commit()
-
-        return job, version
+        """Claim a pending ingestion job."""
+        return await self.lease_service.claim_job(db, job_id)
 
     async def _mark_failed(
         self,
@@ -110,11 +71,14 @@ class IngestionService:
         if job is None or job.status == IngestionJobStatus.COMPLETED:
             return
 
-        version = await db.get(DocumentVersion, job.document_version_id)
+        version_id = job.document_version_id
+        version = await db.get(DocumentVersion, version_id)
 
         job.status = IngestionJobStatus.FAILED
         job.error_code = type(error).__name__[:100]
         job.error_message = str(error)
+        job.heartbeat_at = None
+        job.lease_expires_at = None
 
         if version and version.status in (
             DocumentVersionStatus.DRAFT,
@@ -125,31 +89,27 @@ class IngestionService:
         await db.commit()
 
     async def _download_and_parse(self, version):
-        """Download the original file and parse it using a temporary file."""
+        """Download and parse a document from object storage."""
+    
         content = await asyncio.to_thread(
             self.storage.download_file,
             version.storage_key,
         )
-
+    
         if not content:
             raise ValueError("Downloaded document is empty.")
-
+    
         suffix = Path(version.file_name).suffix.lower()
-
-        with tempfile.NamedTemporaryFile(
-            suffix=suffix,
-            delete=True,
-        ) as temporary_file:
-            temporary_file.write(content)
-            temporary_file.flush()
-
-            parser = self.parser_factory.get_parser(
-                temporary_file.name
-            )
-
+    
+        with tempfile.TemporaryDirectory() as temp_dir:
+            file_path = Path(temp_dir) / f"document{suffix}"
+            file_path.write_bytes(content)
+    
+            parser = self.parser_factory.get_parser(str(file_path))
+    
             return await asyncio.to_thread(
                 parser.parse,
-                temporary_file.name,
+                str(file_path),
             )
 
     async def _activate_version(
@@ -185,56 +145,97 @@ class IngestionService:
         version.status = DocumentVersionStatus.ACTIVE
         job.status = IngestionJobStatus.COMPLETED
         job.completed_at = datetime.now(timezone.utc)
+        job.heartbeat_at = None
+        job.lease_expires_at = None
 
-    async def process_job(
-        self,
-        db: AsyncSession,
-        job_id,
-    ) -> IngestionJob:
-        """Run the complete document ingestion pipeline."""
+    async def process_job(self, db: AsyncSession, job_id):
+        """Process a job while enforcing worker lease ownership."""
+    
         job, version = await self._start_job(db, job_id)
-
-        try:
+        version_id = version.id
+    
+        session_factory = async_sessionmaker(
+            bind=db.bind,
+            expire_on_commit=False,
+        )
+    
+        stop_event = asyncio.Event()
+    
+        async def process():
             parsed_document = await self._download_and_parse(version)
-
+    
             if not parsed_document.full_text.strip():
-                raise ValueError(
-                    "No extractable text found in the document."
-                )
-
+                raise ValueError("Document contains no extractable text.")
+    
             chunks = await asyncio.to_thread(
                 self.chunking_service.chunk_document,
                 parsed_document,
             )
-
+    
             if not chunks:
-                raise ValueError(
-                    "Document processing produced no chunks."
-                )
-
+                raise ValueError("Document produced no chunks.")
+    
             embedded_chunks = await asyncio.to_thread(
                 self.embedding_service.embed_chunks,
                 chunks,
             )
-
+    
             if len(embedded_chunks) != len(chunks):
-                raise ValueError(
-                    "Embedding service returned an unexpected "
-                    "number of results."
-                )
-
+                raise ValueError("Embedding count does not match chunk count.")
+    
+            await self.lease_service.heartbeat(db, job_id)
+    
             await self.persistence_service.persist_chunks(
                 db,
-                version.id,
+                version_id,
                 embedded_chunks,
             )
-
+    
             await self._activate_version(db, job, version)
-
             await db.commit()
-
+    
             return job
-
-        except Exception as error:
-            await self._mark_failed(db, job_id, error)
+    
+        processing_task = asyncio.create_task(process())
+    
+        heartbeat_task = asyncio.create_task(
+            self.lease_service.heartbeat_loop(
+                session_factory,
+                job_id,
+                stop_event,
+            )
+        )
+    
+        try:
+            done, _ = await asyncio.wait(
+                {processing_task, heartbeat_task},
+                return_when=asyncio.FIRST_COMPLETED,
+            )
+    
+            if heartbeat_task in done and not stop_event.is_set():
+                exception = heartbeat_task.exception()
+    
+                if exception is not None:
+                    processing_task.cancel()
+                    await asyncio.gather(
+                        processing_task,
+                        return_exceptions=True,
+                    )
+                    raise exception
+    
+            result = await processing_task
+            return result
+    
+        except Exception as exc:
+            await self._mark_failed(db, job_id, exc)
             raise
+    
+        finally:
+            stop_event.set()
+            heartbeat_task.cancel()
+    
+            await asyncio.gather(
+                heartbeat_task,
+                processing_task,
+                return_exceptions=True,
+            )

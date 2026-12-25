@@ -1,6 +1,7 @@
 
 """Persist embedded document chunks in PostgreSQL."""
 
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from dms.core.config import settings
@@ -52,15 +53,25 @@ class ChunkPersistenceService:
         self,
         db: AsyncSession,
         document_version_id,
-        embedded_chunks: list[EmbeddedChunk],
-    ) -> list[DocumentChunk]:
-        if not embedded_chunks:
-            return []
-
+        embedded_chunks,
+    ):
+        """Replace existing chunks for a version atomically."""
         records = self._build_records(
             document_version_id,
             embedded_chunks,
         )
+
+        await db.execute(
+            delete(DocumentChunk)
+            .where(
+                DocumentChunk.document_version_id == document_version_id
+            )
+            .execution_options(synchronize_session=False)
+        )
+
+        if not records:
+            await db.flush()
+            return []
 
         db.add_all(records)
         await db.flush()

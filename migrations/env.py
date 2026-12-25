@@ -16,7 +16,7 @@ from dms.models.document import Document
 from dms.models.document_version import DocumentVersion
 from dms.models.ingestion_job import IngestionJob
 from dms.models.document_chunk import DocumentChunk
-
+from dms.models.outbox_event import OutboxEvent
 
 # Alembic configuration
 config = context.config
