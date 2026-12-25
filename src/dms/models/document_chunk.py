@@ -64,7 +64,12 @@ class DocumentChunk(Base):
         nullable=False,
     )
 
-    page_number: Mapped[int | None] = mapped_column(
+    start_page: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True,
+    )
+
+    end_page: Mapped[int | None] = mapped_column(
         Integer,
         nullable=True,
     )
@@ -118,8 +123,18 @@ class DocumentChunk(Base):
             name="ck_document_chunk_content_not_empty",
         ),
         CheckConstraint(
-            "page_number IS NULL OR page_number > 0",
-            name="ck_document_chunk_page_positive",
+            "start_page IS NULL OR start_page > 0",
+            name="ck_document_chunk_start_page_positive",
+        ),
+        CheckConstraint(
+            "end_page IS NULL OR end_page > 0",
+            name="ck_document_chunk_end_page_positive",
+        ),
+        CheckConstraint(
+            "(start_page IS NULL AND end_page IS NULL) OR "
+            "(start_page IS NOT NULL AND end_page IS NOT NULL "
+            "AND end_page >= start_page)",
+            name="ck_document_chunk_valid_page_range",
         ),
         CheckConstraint(
             "start_char IS NULL OR start_char >= 0",
