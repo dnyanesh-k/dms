@@ -37,7 +37,7 @@ class SentenceEmbedder:
         token_ids = tokenizer.encode(
             text,
             add_special_tokens=False,
-        ).ids
+        )
 
         if len(token_ids) <= payload_limit:
             return [(text, len(token_ids))]
