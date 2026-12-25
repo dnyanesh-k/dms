@@ -48,43 +48,38 @@ async def upload_document(
     description: str | None = None,
     category: str | None = None,
 ):
-    """
-    Upload a document to S3 and create its database records.
-    """
+    """Upload a document and atomically create ingestion records."""
 
-    # 1. Validate uploaded file
     await validate_file(file)
 
-    # 2. Generate identifiers
     document_id = uuid4()
     version_id = uuid4()
+    job_id = uuid4()
 
-    # 3. Prepare file metadata
     original_filename = file.filename.replace("\\", "/").split("/")[-1]
     extension = Path(original_filename).suffix.lower().lstrip(".")
 
     file_hash, file_size = calculate_file_hash(file.file)
 
-    # 4. Generate immutable S3 object key
     storage_key = (
         f"documents/{document_id}/"
         f"versions/{version_id}/"
         f"original.{extension}"
     )
 
-    # 5. Get storage implementation
     storage = get_storage_backend()
-
-    # 6. Upload file to S3
-    await asyncio.to_thread(
-        storage.upload_file,
-        file.file,
-        storage_key,
-        file.content_type,
-    )
+    uploaded = False
 
     try:
-        # 7. Create document record
+        # Upload original document to S3.
+        await asyncio.to_thread(
+            storage.upload_file,
+            file.file,
+            storage_key,
+            file.content_type,
+        )
+        uploaded = True
+
         document = Document(
             id=document_id,
             title=title,
@@ -93,7 +88,6 @@ async def upload_document(
             status=DocumentStatus.DRAFT,
         )
 
-        # 8. Create document version record
         document_version = DocumentVersion(
             id=version_id,
             document_id=document_id,
@@ -106,53 +100,47 @@ async def upload_document(
             status=DocumentVersionStatus.PROCESSING,
         )
 
-        # 9. Create ingestion job
         ingestion_job = IngestionJob(
-            id=uuid4(),
+            id=job_id,
             document_version_id=version_id,
             status=IngestionJobStatus.PENDING,
             attempt_number=1,
         )
-        db.add(ingestion_job)
-        
+
         outbox_event = OutboxEvent(
             event_type="ingestion.requested",
             aggregate_type="ingestion_job",
-            aggregate_id=ingestion_job.id,
-            deduplication_key=f"ingestion.requested:{ingestion_job}",
-            payload={
-                "job_id": str(ingestion_job.id),
-            },
+            aggregate_id=job_id,
+            deduplication_key=f"ingestion.requested:{job_id}",
+            payload={"job_id": str(job_id)},
             status=OutboxEventStatus.PENDING,
         )
-
-        db.add(outbox_event)
 
         db.add_all([
             document,
             document_version,
+            ingestion_job,
+            outbox_event,
         ])
 
-        # 10. Persist all three records
         await db.flush()
         await db.commit()
 
         return document, document_version, ingestion_job
 
     except Exception:
-        # 11. Roll back database transaction
         await db.rollback()
 
-        # 12. Compensate for the S3 upload
-        try:
-            await asyncio.to_thread(
-                storage.delete_file,
-                storage_key,
-            )
-        except Exception:
-            logger.exception(
-                "Failed to clean up S3 object: %s",
-                storage_key,
-            )
+        if uploaded:
+            try:
+                await asyncio.to_thread(
+                    storage.delete_file,
+                    storage_key,
+                )
+            except Exception:
+                logger.exception(
+                    "Failed to clean up S3 object: %s",
+                    storage_key,
+                )
 
         raise
