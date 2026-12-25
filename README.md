@@ -48,7 +48,9 @@ SELECT extname FROM pg_extension;
 • Start FastAPI: uv run uvicorn dms.main:app --reload
 > Start the celery: uv run celery -A dms.tasks.celery_app:celery_app worker --loglevel=info --pool=solo
 
-> Start the outbox dispatcher: 
+> Start the outbox dispatcher: uv run python scripts\run_outbox_dispatcher.py
+
+> uv run python scripts/run_lease_recovery.py
 9. add alemic dependency and initialize
 ```bash
 uv add alembic
